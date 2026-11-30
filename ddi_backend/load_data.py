@@ -228,17 +228,10 @@ def validate_ddi(data, path):
     buckets = data.get("drug_interactions")
     require_object(buckets, f"{filename}: 'drug_interactions'")
 
-    allowed_severities = {"major", "moderate", "minor"}
-
     for bucket_name, rows in buckets.items():
         if not isinstance(bucket_name, str):
             raise ValueError(
-                f"{filename}: severity bucket names must be strings"
-            )
-
-        if bucket_name.lower() not in allowed_severities:
-            raise ValueError(
-                f"{filename}: unknown severity bucket {bucket_name!r}"
+                f"{filename}: interaction bucket names must be strings"
             )
 
         require_list(rows, f"{filename}: bucket {bucket_name!r}")

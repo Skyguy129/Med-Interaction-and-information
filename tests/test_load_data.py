@@ -105,6 +105,13 @@ class TestDDILoader(TempDirTestCase):  # tests for loading interactions
         self.assertEqual(self.count("interactions"), 3)  # three rows are really in the table
         self.assertEqual(self.count("drugs"), 4)  # four rows are really in the drugs table
 
+    def test_generic_interaction_bucket_is_supported(self):
+        data = {"drug_interactions": {"all": [ddi_row("Warfarin", "Ibuprofen", "Major")]}}
+        path = self.write_json("generic_bucket.json", data)
+
+        self.assertEqual(load_data.load_ddi(self.conn, path), (1, 2))
+        self.assertEqual(self.count("interactions"), 1)
+
     def test_drug_names_are_case_insensitive(self):  # "Omeprazole" and "omeprazole" are one drug
         load_data.load_ddi(self.conn, self.path)  # load the fixture
         # 'Omeprazole' and 'omeprazole' must be the same drug.
@@ -145,7 +152,7 @@ class TestDDILoader(TempDirTestCase):  # tests for loading interactions
         path = self.write_json("broken.json", broken)  # write the broken file
         with self.assertRaises(ValueError):  # loading must fail
             load_data.load_ddi(self.conn, path)
-        self.assertEqual(self.count("interactions"), 0)  # and nothing was saved
+        self.assertEqual(load_data.table_names(self.conn), [])  # validation failed before the database was changed
 
 
 class TestHPOLoader(TempDirTestCase):  # tests for loading phenotype terms
