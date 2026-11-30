@@ -35,6 +35,20 @@ python -m ddi_backend serve                   # HTTP API at http://127.0.0.1:800
 python eval\run_eval.py                       # evaluation report in eval\report.md
 ```
 
+### Run the frontend
+
+With the dependencies installed and the repository virtual environment activated, run:
+
+```powershell
+.\frontend\run.ps1
+```
+
+Then open `http://127.0.0.1:8080`. The launcher builds `medications.db` if it is missing, starts the API
+on `http://127.0.0.1:8000`, and serves the frontend with CORS configured for both `localhost` and
+`127.0.0.1`. Press Ctrl+C in the launcher terminal to stop both servers. If you prefer separate terminals,
+set `$env:DDI_CORS_ORIGINS = "http://127.0.0.1:8080,http://localhost:8080"` before running the API, then
+serve the `frontend` folder on port 8080 with Python's HTTP server.
+
 `medications.db` is generated, so it is not in git. Rebuild it any time with the `load` command; the load is
 one transaction and safe to repeat. The application opens it **read-only** and never changes it. Everything the
 system writes (the review queue, the request log, cached embeddings) goes in a separate small file,
