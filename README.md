@@ -272,9 +272,12 @@ search, which is the mixing we removed; it now checks the phenotype search separ
 
 run these lines on terminal
 
-python -m venv .venv
+python -m venv .venv 
+
 .\.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
 .\frontend\run.ps1
 
 Then you should be able to open up http://127.0.0.1:8080
