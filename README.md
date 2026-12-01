@@ -267,3 +267,17 @@ brief lists are all kept: loader transactions and rollback, reload idempotence, 
 reported, a generic prompt returning nothing, a positive limit, a partial database rejected, and formatted output that
 uses only present values. One of them changed on purpose: the old test expected an HPO term back from the interaction
 search, which is the mixing we removed; it now checks the phenotype search separately.
+
+## run on terminal
+
+run these lines on terminal
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+.\frontend\run.ps1
+
+Then you should be able to open up http://127.0.0.1:8080
+
+CTRL+C to stop
+
